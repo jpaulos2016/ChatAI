@@ -1,0 +1,18 @@
+services:
+  mosaico-chat:
+    build: .
+    container_name: mosaico-chat
+    restart: unless-stopped
+    ports:
+      - "3080:3080"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3080
+      - HOST=0.0.0.0
+      - DB_PATH=/app/data/mosaico.sqlite
+    volumes:
+      - ./data:/app/data
+    mem_limit: 320m
+    cpus: 1.5

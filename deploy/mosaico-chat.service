@@ -1,0 +1,32 @@
+[Unit]
+Description=Mosaico Chat (Interface Web Multi-IA BYOK)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mosaico
+Group=mosaico
+WorkingDirectory=/opt/mosaico-chat
+EnvironmentFile=/opt/mosaico-chat/.env
+Environment=NODE_ENV=production
+Environment=PORT=3080
+Environment=HOST=0.0.0.0
+ExecStart=/usr/bin/node /opt/mosaico-chat/dist/server.js
+Restart=on-failure
+RestartSec=5
+
+# Limites conservadores para servidores com 4 GB RAM (ex.: Pentium Dual E2180)
+MemoryHigh=200M
+MemoryMax=300M
+Environment=NODE_OPTIONS=--max-old-space-size=192
+
+# Hardening básico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mosaico-chat/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+{
+  "name": "Mosaico Chat",
+  "description": "Interface web leve e open-source de chat multi-IA via API (BYOK) com streaming SSE, comparação de modelos e persistência SQLite local.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
